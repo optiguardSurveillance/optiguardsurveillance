@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OptiGuard Signup</title>
+    <style>
+        body {
+            background: #0b0f1a;
+            color: white;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: #11182b;
+            padding: 30px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 0 20px #1e90ff;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: none;
+        }
+        input {
+            background: #0b0f1a;
+            color: white;
+        }
+        button {
+            background: #1e90ff;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #187bcd;
+        }
+        a {
+            color: #1e90ff;
+            text-decoration: none;
+        }
+        p {
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div style="text-align:center; margin-bottom:20px;">
+    <img src="{{ url_for('static', filename='logo.png') }}"
+         style="height:60px;">
+</div>
+
+    <h2>Sign Up</h2>
+
+    <form method="POST">
+        <input name="username" placeholder="Username" required>
+        <input name="email" type="email" placeholder="Email" required>
+        <input name="phone" placeholder="Phone Number" required>
+        <input name="password" type="password" placeholder="Password" required>
+        <input name="password_confirm" type="password" placeholder="Confirm Password" required>
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p>
+        <a href="/login">Already have an account?</a>
+    </p>
+</div>
+
+</body>
+</html>

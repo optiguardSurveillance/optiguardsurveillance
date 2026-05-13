@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OptiGuard – Intelligent AI Security</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at center, #0b0f1a, #05070f);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            padding: 80px 100px;
+            text-align: center;
+        }
+
+        /* ===== Logo ===== */
+        .logo img {
+            height: 110px;
+            margin-bottom: 30px;
+        }
+
+        /* ===== Hero ===== */
+        h1 {
+            font-size: 52px;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            max-width: 850px;
+            margin: auto;
+            opacity: 0.85;
+            line-height: 1.6;
+        }
+
+        /* ===== Buttons ===== */
+        .buttons {
+            margin-top: 45px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #2bb6ff, #1e90ff);
+            border: 2px solid #38bdf8;
+            color: white;
+            padding: 14px 30px;
+            margin: 10px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow:
+                0 0 10px rgba(56,189,248,0.9),
+                0 0 22px rgba(56,189,248,0.6);
+            transition: 0.25s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                0 0 18px rgba(56,189,248,1),
+                0 0 40px rgba(56,189,248,0.9);
+        }
+
+        /* ===== Sections ===== */
+        .section {
+            margin-top: 120px;
+        }
+
+        .section h2 {
+            font-size: 36px;
+            color: #38bdf8;
+            margin-bottom: 20px;
+        }
+
+        .section p {
+            font-size: 19px;
+            max-width: 900px;
+            margin: auto;
+            opacity: 0.85;
+            line-height: 1.7;
+        }
+
+        /* ===== Feature Cards ===== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-card {
+            background: #11182b;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 0 25px rgba(30,144,255,0.25);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 0 40px rgba(30,144,255,0.45);
+        }
+
+        .feature-card h3 {
+            color: #38bdf8;
+            margin-bottom: 15px;
+        }
+
+        /* ===== How It Works ===== */
+        .steps {
+            margin-top: 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .step {
+            background: #0f172a;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(56,189,248,0.2);
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            margin-top: 140px;
+            padding: 40px;
+            opacity: 0.5;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}">
+    </div>
+
+    <!-- HERO -->
+    <h1>AI-Powered Human Detection</h1>
+
+    <p class="subtitle">
+        OptiGuard transforms ordinary security cameras into intelligent,
+        always-watching AI security systems — eliminating false alarms and
+        alerting you only when real human activity is detected.
+    </p>
+
+    <div class="buttons">
+        <a href="/signup" class="btn">Get Started</a>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="section">
+        <h2>Why OptiGuard?</h2>
+        <p>
+            Traditional motion sensors trigger alerts for shadows, animals, rain,
+            or trees. OptiGuard uses advanced computer vision AI to detect
+            **actual humans**, dramatically reducing false alarms while increasing
+            real security awareness.
+        </p>
+    </div>
+
+    <!-- FEATURES -->
+    <div class="section">
+        <h2>Core Features</h2>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>🚨 Real Human Detection</h3>
+                <p>Powered by YOLO AI vision models trained specifically to recognize human presence.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📧 Email Camera Integration</h3>
+                <p>Works with standard CCTV systems that send snapshots via email.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>📊 Secure Dashboard</h3>
+                <p>Review detections, images, and video clips in a private, encrypted dashboard.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>⚡ Instant Alerts</h3>
+                <p>Know immediately when someone enters a monitored area.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🧠 Smarter Than Motion Sensors</h3>
+                <p>No noise, no spam — only meaningful alerts that matter.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>🔒 Privacy & Security First</h3>
+                <p>Your data stays private and protected at all times.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="section">
+        <h2>How It Works</h2>
+
+        <div class="steps">
+            <div class="step">📷 Camera sends image or video via email</div>
+            <div class="step">🤖 OptiGuard AI analyzes the content</div>
+            <div class="step">🧍 Human detected with confidence</div>
+            <div class="step">🚨 Alert stored and shown in dashboard</div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        © 2026 OptiGuard — Intelligent AI Security
+    </footer>
+
+</div>
+
+</body>
+</html>

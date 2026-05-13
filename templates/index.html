@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OptiGuard Dashboard</title>
+    <meta http-equiv="refresh" content="5">
+
+    <style>
+        body {
+            background: #0b0f1a;
+            color: #e6f0ff;
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 0;
+        }
+
+        /* 🔷 TOP BAR */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .logo {
+            width: 220px;
+        }
+
+        .logout-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #ff6666;
+        }
+
+        h1 {
+            color: #4da3ff;
+            text-align: center;
+            margin-top: 5px;
+        }
+
+        /* 🔷 BACKGROUND WATERMARK LOGO */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.04;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .watermark img {
+            width: 600px;
+        }
+
+        /* 🔷 ALERT CARDS */
+        .card {
+            border: 2px solid #1e90ff;
+            padding: 12px;
+            margin: 15px;
+            width: 320px;
+            background: #11182b;
+            display: inline-block;
+            vertical-align: top;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(30, 144, 255, 0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        img, video {
+            width: 100%;
+            border: 1px solid #1e90ff;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+
+        .time {
+            color: #9fc9ff;
+            font-weight: bold;
+        }
+
+        .source {
+            color: #b3d7ff;
+            font-size: 14px;
+        }
+
+        button.dismiss-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            background: #1e90ff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            border-radius: 6px;
+        }
+
+        button.dismiss-btn:hover {
+            background: #3aa0ff;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔷 BACKGROUND WATERMARK -->
+<div class="watermark">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="OptiGuard Watermark">
+</div>
+
+<!-- 🔷 TOP BAR -->
+<div class="top-bar">
+    <img src="{{ url_for('static', filename='logo.png') }}" class="logo" alt="OptiGuard Logo">
+
+    <form method="POST" action="{{ url_for('logout') }}">
+        <button class="logout-btn">Logout</button>
+    </form>
+</div>
+
+<h1>🚨 OptiGuard – Human Detections</h1>
+
+{% for d in detections %}
+<div class="card">
+    <p class="time">{{ d.time }}</p>
+    <p class="source">{{ d.source }}</p>
+
+    {% if d.image.endswith('.mp4') %}
+        <video controls>
+            <source src="/static/{{ d.image.split('static/')[-1] }}" type="video/mp4">
+        </video>
+    {% else %}
+        <img src="/static/{{ d.image.split('static/')[-1] }}">
+    {% endif %}
+
+    <form method="POST" action="/dismiss/{{ d.id }}">
+        <button class="dismiss-btn">Dismiss</button>
+    </form>
+</div>
+{% else %}
+<p style="text-align:center;">No alerts</p>
+{% endfor %}
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+file 'static/inbox_images/20260324_152159_154391.jpg'
+duration 0.5
+file 'static/inbox_images/20260324_152159_158040.jpg'
+duration 0.5
+file 'static/inbox_images/20260324_152159_162073.jpg'
+duration 0.5
+file 'static/inbox_images/20260324_152200_040514.jpg'
+duration 0.5
+file 'static/inbox_images/20260324_152200_041906.jpg'
+duration 0.5
+file 'static/inbox_images/20260324_152200_043475.jpg'
+duration 0.5
