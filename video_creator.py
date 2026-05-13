@@ -2,7 +2,7 @@ import os
 import subprocess
 from datetime import datetime
 
-FFMPEG_PATH = r"C:\ffmpeg\bin\ffmpeg.exe"
+FFMPEG_PATH = "ffmpeg"
 VIDEO_FOLDER = "static/videos"
 
 def create_video_from_images(image_paths, fps=2):

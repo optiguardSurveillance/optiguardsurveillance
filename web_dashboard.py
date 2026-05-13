@@ -29,8 +29,10 @@ def init_db():
     cur.execute("""
         CREATE TABLE IF NOT EXISTS detections (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+            timestamp TEXT,
+            source TEXT,
             image_path TEXT,
-            timestamp TEXT
+            dismissed INTEGER DEFAULT 0
         )
     """)
 
